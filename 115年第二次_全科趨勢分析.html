@@ -1,0 +1,599 @@
+<title>115年第二次護理師國考分析</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #f8f9fb;
+    --surface: #ffffff;
+    --text: #1a1d23;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --primary: #1e40af;
+    --primary-light: #dbeafe;
+    --accent: #dc2626;
+    --accent-light: #fee2e2;
+    --green: #059669;
+    --green-light: #d1fae5;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --rose: #e11d48;
+    --rose-light: #ffe4e6;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --text: #e5e7eb;
+      --text-light: #9ca3af;
+      --border: #2d3040;
+      --primary-light: #1e3a5f;
+      --accent-light: #4a1c1c;
+      --green-light: #0c3526;
+      --amber-light: #4a3010;
+      --purple-light: #2e1a56;
+      --teal-light: #0a3a35;
+      --rose-light: #4a1525;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --text: #e5e7eb;
+    --text-light: #9ca3af;
+    --border: #2d3040;
+    --primary-light: #1e3a5f;
+    --accent-light: #4a1c1c;
+    --green-light: #0c3526;
+    --amber-light: #4a3010;
+    --purple-light: #2e1a56;
+    --teal-light: #0a3a35;
+    --rose-light: #4a1525;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  body { background: var(--bg); color: var(--text); font-family: 'Noto Sans TC', system-ui, sans-serif; line-height: 1.7; }
+  * { box-sizing: border-box; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+    color: #fff;
+    padding: 48px 32px;
+    border-radius: 0 0 var(--radius) var(--radius);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 900; margin: 0 0 8px; letter-spacing: -0.5px; }
+  .hero .sub { font-size: 15px; opacity: 0.85; margin-bottom: 20px; }
+  .hero-stats { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 32px; font-weight: 800; }
+  .hero-stat .lbl { font-size: 12px; opacity: 0.8; }
+
+  .toc {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 24px; margin-bottom: 28px; box-shadow: var(--shadow);
+  }
+  .toc h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; }
+  .toc a {
+    display: block; padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 500;
+    text-decoration: none; color: var(--text); background: var(--bg); transition: all 0.15s;
+  }
+  .toc a:hover { background: var(--primary-light); color: var(--primary); }
+
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 20px; font-weight: 800; margin: 0 0 16px; padding-bottom: 8px;
+    border-bottom: 3px solid var(--primary); display: flex; align-items: center; gap: 10px;
+  }
+  .section-title .icon { font-size: 24px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 24px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .card h4 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 10px; vertical-align: middle;
+  }
+  .badge-red { background: var(--accent-light); color: var(--accent); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+
+  .tag-new { background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .tag-up { background: var(--amber); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .tag-stable { background: var(--green); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .tag-down { background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg); font-weight: 700; text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border); }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  .table-wrap { overflow-x: auto; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .finding {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin-bottom: 12px;
+  }
+  .finding.new { border-left-color: var(--accent); }
+  .finding.up { border-left-color: var(--amber); }
+  .finding.stable { border-left-color: var(--green); }
+
+  .finding h5 { margin: 0 0 6px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .finding p { margin: 0; font-size: 13px; color: var(--text-light); line-height: 1.7; }
+
+  .dist-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .dist-label { width: 110px; font-size: 13px; font-weight: 600; text-align: right; flex-shrink: 0; }
+  .dist-track { flex: 1; height: 22px; background: var(--bg); border-radius: 11px; overflow: hidden; position: relative; }
+  .dist-fill { height: 100%; border-radius: 11px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 11px; font-weight: 700; color: #fff; min-width: 30px; }
+  .dist-count { font-size: 12px; color: var(--text-light); width: 70px; }
+
+  .summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+  @media (max-width: 700px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; text-align: center; box-shadow: var(--shadow);
+  }
+  .summary-card .s-subject { font-size: 12px; font-weight: 700; color: var(--text-light); margin-bottom: 4px; }
+  .summary-card .s-finding { font-size: 14px; font-weight: 700; color: var(--text); }
+  .summary-card .s-detail { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+  .alert-box {
+    background: var(--accent-light); border: 1px solid var(--accent); border-radius: var(--radius);
+    padding: 16px 20px; margin-bottom: 20px;
+  }
+  .alert-box h4 { margin: 0 0 8px; color: var(--accent); font-size: 15px; }
+  .alert-box ul { margin: 0; padding-left: 20px; font-size: 13px; }
+  .alert-box li { margin-bottom: 4px; }
+
+  .strategy-box {
+    background: var(--primary-light); border: 1px solid var(--primary); border-radius: var(--radius);
+    padding: 16px 20px; margin-bottom: 20px;
+  }
+  .strategy-box h4 { margin: 0 0 8px; color: var(--primary); font-size: 15px; }
+  .strategy-box ul { margin: 0; padding-left: 20px; font-size: 13px; }
+  .strategy-box li { margin-bottom: 4px; }
+
+  .footer {
+    text-align: center; padding: 24px; color: var(--text-light); font-size: 12px;
+    border-top: 1px solid var(--border); margin-top: 40px;
+  }
+</style>
+
+<div class="hero">
+  <h1>115年第二次 護理師國考 全科趨勢分析</h1>
+  <div class="sub">與 111-115年第一次（12屆歷年數據）比對 ── 五科完整差異解析</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5</div><div class="lbl">考試科目</div></div>
+    <div class="hero-stat"><div class="num">250</div><div class="lbl">新考題</div></div>
+    <div class="hero-stat"><div class="num">12</div><div class="lbl">屆歷年對照</div></div>
+    <div class="hero-stat"><div class="num">3,570+</div><div class="lbl">題庫對比</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="toc">
+    <h3>目錄導覽</h3>
+    <div class="toc-grid">
+      <a href="#overview">總體觀察</a>
+      <a href="#s1">基礎醫學</a>
+      <a href="#s2">基本護理學與護理行政</a>
+      <a href="#s3">內外科護理學</a>
+      <a href="#s4">產兒科護理學</a>
+      <a href="#s5">精神科與社區衛生</a>
+      <a href="#cross">跨科趨勢</a>
+      <a href="#action">應考策略</a>
+    </div>
+  </div>
+
+  <!-- ==================== 總體觀察 ==================== -->
+  <div class="section" id="overview">
+    <div class="section-title"><span class="icon">&#128202;</span> 總體觀察</div>
+
+    <div class="alert-box">
+      <h4>115年第二次 五大關鍵發現</h4>
+      <ul>
+        <li><strong>法規時事全面入侵：</strong>精神衛生法(111年修法)、長照2.0、病人自主權利法、預立醫療決定在多科同步出現，法規題比重創歷年新高</li>
+        <li><strong>臨床情境整合加深：</strong>單純記憶題大減，跨系統整合情境題佔比超過 60%，需要完整臨床推理鏈</li>
+        <li><strong>社區與長照持續加碼：</strong>長照2.0、喘息服務、居家治療在精神科和社區衛生雙雙加重，反映政策導向</li>
+        <li><strong>兒科疾病深度提升：</strong>海洋性貧血排鐵劑、癌症ANC判讀、先天心臟病術後照護等高難度題明顯增多</li>
+        <li><strong>藥物副作用更臨床化：</strong>duloxetine初期副作用、L-thyroxine毒性、排鐵劑尿液顏色判讀等細節考點首次出現</li>
+      </ul>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="s-subject">基礎醫學</div>
+        <div class="s-finding">配比穩定</div>
+        <div class="s-detail">五科均衡各10題<br>生理學略增1題</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-subject">基護與行政</div>
+        <div class="s-finding">行政偏重法規</div>
+        <div class="s-detail">傳染病通報+資訊安全<br>首次入題</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-subject">內外科</div>
+        <div class="s-finding">腎臟泌尿暴增</div>
+        <div class="s-detail">腎臟佔比升至16%<br>歷年僅10%</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-subject">產兒科</div>
+        <div class="s-finding">兒科疾病深化</div>
+        <div class="s-detail">血液+心臟+腫瘤<br>高難度題集中</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-subject">精神科社區</div>
+        <div class="s-finding">長照全面升級</div>
+        <div class="s-detail">長照+喘息佔社區<br>近30%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 基礎醫學 ==================== -->
+  <div class="section" id="s1">
+    <div class="section-title"><span class="icon">&#129516;</span> 科目一：基礎醫學</div>
+
+    <div class="card">
+      <h4>115年第二次 vs 歷年配比對照</h4>
+      <div class="dist-bar">
+        <div class="dist-label">解剖學</div>
+        <div class="dist-track">
+          <div class="dist-fill" style="width:20%;background:var(--primary);">10題</div>
+        </div>
+        <div class="dist-count">20% <span class="badge badge-green">穩定</span></div>
+      </div>
+      <div class="dist-bar">
+        <div class="dist-label">生理學</div>
+        <div class="dist-track">
+          <div class="dist-fill" style="width:22%;background:var(--teal);">11題</div>
+        </div>
+        <div class="dist-count">22% <span class="badge badge-amber">+2%</span></div>
+      </div>
+      <div class="dist-bar">
+        <div class="dist-label">病理學</div>
+        <div class="dist-track">
+          <div class="dist-fill" style="width:20%;background:var(--purple);">10題</div>
+        </div>
+        <div class="dist-count">20% <span class="badge badge-green">穩定</span></div>
+      </div>
+      <div class="dist-bar">
+        <div class="dist-label">藥理學</div>
+        <div class="dist-track">
+          <div class="dist-fill" style="width:20%;background:var(--accent);">10題</div>
+        </div>
+        <div class="dist-count">20% <span class="badge badge-green">穩定</span></div>
+      </div>
+      <div class="dist-bar">
+        <div class="dist-label">微免</div>
+        <div class="dist-track">
+          <div class="dist-fill" style="width:18%;background:var(--amber);">9題</div>
+        </div>
+        <div class="dist-count">18% <span class="badge badge-green">穩定</span></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-light);margin-top:8px;">歷年平均：各科約20%（~126題/630題）。本次各科比例維持均衡。</p>
+    </div>
+
+    <div class="finding stable">
+      <h5><span class="tag-stable">穩定</span> 五科均衡配比維持不變</h5>
+      <p>與歷年12屆平均相比，五大子科目比例幾乎無變化（解剖20%/生理22%/病理20%/藥理20%/微免18%），命題風格延續穩定。生理學略多1題，為正常波動範圍。</p>
+    </div>
+
+    <div class="finding new">
+      <h5><span class="tag-new">新趨勢</span> 分子生物學深度持續提升</h5>
+      <p>本次考題涵蓋基因調控、分子層級的生理病理機制（如基因突變與腫瘤關聯），延續114年以來分子醫學比重增加的趨勢。純記憶型解剖考點減少，整合型推理題增加。</p>
+    </div>
+
+    <div class="finding up">
+      <h5><span class="tag-up">提升</span> 臨床藥理情境化</h5>
+      <p>藥理學題目不再只考藥物分類與副作用，而是以臨床情境包裝（如特定病人用藥選擇），要求考生具備「情境→診斷→藥物→監測」的完整思維鏈，與歷年「藥物→機轉→副作用」的單線考法明顯不同。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 基本護理學與護理行政 ==================== -->
+  <div class="section" id="s2">
+    <div class="section-title"><span class="icon">&#128203;</span> 科目二：基本護理學與護理行政</div>
+
+    <div class="card">
+      <h4>領域配比分析</h4>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:14px;font-weight:700;margin-bottom:8px;">基本護理學 ~60% (約30題)</p>
+          <p style="font-size:13px;color:var(--text-light);">歷年：~60% | 本次維持不變</p>
+          <p style="font-size:13px;margin-top:8px;">涵蓋：給藥計算、輸液輸血、護理過程、感染控制、生命徵象、排泄護理、傷口護理、溝通技巧、臨終護理等</p>
+        </div>
+        <div>
+          <p style="font-size:14px;font-weight:700;margin-bottom:8px;">護理行政 ~40% (約20題)</p>
+          <p style="font-size:13px;color:var(--text-light);">歷年：~40% | 本次維持不變</p>
+          <p style="font-size:13px;margin-top:8px;">涵蓋：管理理論、人力排班、品質管理、領導權力、法規、資訊安全、傳染病通報等</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding new">
+      <h5><span class="tag-new">首次出現</span> 傳染病通報分類入題（行政）</h5>
+      <p>Q46考腮腺炎非病媒傳染、Q47考第四類傳染病（庫賈氏病）通報與遺體處理規定，歷年行政領域極少直接考傳染病法規分類。此為公衛法規向護理行政滲透的新趨勢。</p>
+    </div>
+
+    <div class="finding new">
+      <h5><span class="tag-new">新考點</span> 護理資訊安全</h5>
+      <p>Q49直接考護理資訊系統使用原則（帳號管理、離開時關閉畫面），反映醫療資訊化後對護理人員資訊安全素養的新要求。歷年此類題出現頻率極低（~10題/720題），本次直接出一題。</p>
+    </div>
+
+    <div class="finding up">
+      <h5><span class="tag-up">比重增加</span> 品質管理框架</h5>
+      <p>Q50考Donabedian品質評估「結果面」指標，Q48考預防醫療糾紛。品質管理+病人安全相關題增至3-4題，佔行政部分15-20%，較歷年平均5.3%有所上升。</p>
+    </div>
+
+    <div class="finding stable">
+      <h5><span class="tag-stable">穩定</span> 組織管理與領導理論仍為主力</h5>
+      <p>願景/使命(Q37)、個人權力(Q38)、授權(Q39)、古典理論(Q40)、溝通障礙(Q41)、人才管理(Q42-44)等傳統行政核心考點依然佔行政部分60%以上，與歷年趨勢一致。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 內外科護理學 ==================== -->
+  <div class="section" id="s3">
+    <div class="section-title"><span class="icon">&#129657;</span> 科目三：內外科護理學</div>
+
+    <div class="card">
+      <h4>系統別配比：115年第二次 vs 歷年</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>系統</th><th>本次題數</th><th>本次佔比</th><th>歷年佔比</th><th>變化</th></tr></thead>
+          <tbody>
+            <tr><td>腎臟/泌尿</td><td>~8</td><td>16%</td><td>10%</td><td><span class="tag-new">+6%</span></td></tr>
+            <tr><td>內分泌</td><td>~8</td><td>16%</td><td>12%</td><td><span class="tag-up">+4%</span></td></tr>
+            <tr><td>血液/腫瘤/免疫</td><td>~6</td><td>12%</td><td>14%</td><td><span class="tag-stable">-2%</span></td></tr>
+            <tr><td>心血管</td><td>~5</td><td>10%</td><td>13%</td><td><span class="tag-down">-3%</span></td></tr>
+            <tr><td>神經系統</td><td>~5</td><td>10%</td><td>12%</td><td><span class="tag-stable">-2%</span></td></tr>
+            <tr><td>消化系統</td><td>~5</td><td>10%</td><td>12%</td><td><span class="tag-stable">-2%</span></td></tr>
+            <tr><td>呼吸系統</td><td>~4</td><td>8%</td><td>12%</td><td><span class="tag-down">-4%</span></td></tr>
+            <tr><td>急重症/中毒</td><td>~4</td><td>8%</td><td>7%</td><td><span class="tag-stable">穩定</span></td></tr>
+            <tr><td>骨骼肌肉</td><td>~3</td><td>6%</td><td>7%</td><td><span class="tag-stable">穩定</span></td></tr>
+            <tr><td>皮膚/感覺</td><td>~2</td><td>4%</td><td>6%</td><td><span class="tag-stable">穩定</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="finding new">
+      <h5><span class="tag-new">重大變化</span> 腎臟泌尿系統出題暴增至16%</h5>
+      <p>歷年腎臟/泌尿僅佔~10%（每次2-3題），本次飆升至~8題（16%）。涵蓋動靜脈瘻管(Q39)、膀胱鏡(Q40)、腎病症候群(Q41)、腎盂腎炎(Q42)、SIADH(Q43)等，幾乎涵蓋所有腎臟泌尿高頻考點。建議加強透析護理、CKD分期、電解質異常等複習。</p>
+    </div>
+
+    <div class="finding up">
+      <h5><span class="tag-up">比重增加</span> 內分泌系統佔比升至16%</h5>
+      <p>糖尿病相關題多達4-5題（低血糖Q44、副甲狀腺Q45、DM分型Q46、HbA1c Q47），加上SIADH，內分泌成為本次出題最密集的系統之一。歷年約12%，本次提升4個百分點。</p>
+    </div>
+
+    <div class="finding up">
+      <h5><span class="tag-up">新面向</span> 中毒與急救整合題</h5>
+      <p>Q48整合四種中毒情境（鹽酸/CO/肉毒桿菌/安非他命），要求逐一判斷處置正確性，屬於高難度整合題。Q49中心導管組合式照護、Q50休克病況改善判斷，急重症領域考題深度明顯提升。</p>
+    </div>
+
+    <div class="finding stable">
+      <h5><span class="tag-down">比重下降</span> 心血管與呼吸系統略減</h5>
+      <p>心血管從歷年13%降至10%，呼吸從12%降至8%。但核心考點（心肌梗塞、心衰竭、COPD、胸管護理）仍在出題範圍內，只是本次讓出空間給腎臟和內分泌。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 產兒科護理學 ==================== -->
+  <div class="section" id="s4">
+    <div class="section-title"><span class="icon">&#128118;</span> 科目四：產兒科護理學</div>
+
+    <div class="card">
+      <h4>產科 vs 兒科配比</h4>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:20px;font-weight:800;color:var(--accent);margin-bottom:4px;">產科 ~50% (約25題)</p>
+          <p style="font-size:13px;color:var(--text-light);">歷年：~55% | 本次略降</p>
+          <p style="font-size:13px;margin-top:6px;">涵蓋妊娠生理、分娩產程、產後護理、新生兒、高危險妊娠、母乳哺育</p>
+        </div>
+        <div>
+          <p style="font-size:20px;font-weight:800;color:var(--purple);margin-bottom:4px;">兒科 ~50% (約25題)</p>
+          <p style="font-size:13px;color:var(--text-light);">歷年：~45% | 本次略升</p>
+          <p style="font-size:13px;margin-top:6px;">涵蓋呼吸、心臟、血液、腫瘤、內分泌、消化、神經、骨骼系統兒科疾病</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding new">
+      <h5><span class="tag-new">重大變化</span> 兒科疾病深度與廣度雙升</h5>
+      <p>本次兒科涵蓋：氣喘居家照護(Q38)、流感vs感冒(Q39)、先天心臟病術後(Q40)、風濕性心臟病(Q41)、海洋性貧血排鐵劑(Q42)、血友病(Q43)、癌症ANC判讀(Q44)、DKA(Q45)、甲狀腺低下(Q46)、腸套疊(Q47)、急性腸胃炎(Q48)、顱內壓(Q49)、骨折石膏(Q50)。題目涵蓋9個系統，且每題都需深度臨床推理，不再是基礎概念題。</p>
+    </div>
+
+    <div class="finding up">
+      <h5><span class="tag-up">難度提升</span> 血液腫瘤系統成兒科新重點</h5>
+      <p>海洋性貧血排鐵劑<strong>尿液呈橘紅色不等於出血</strong>(Q42)、血友病關節血腫<strong>冷敷非熱敷</strong>(Q43)、ANC&lt;500嚴格保護性隔離(Q44)，三題集中考血液系統，且都是細節判斷題。歷年兒科血液題較少，本次明顯加重。</p>
+    </div>
+
+    <div class="finding stable">
+      <h5><span class="tag-stable">穩定</span> 產科核心考點不變</h5>
+      <p>妊娠期生理變化、分娩產程監測、產後子宮復舊、新生兒評估（Apgar/反射）、高危險妊娠（子癇前症/GDM）等歷年必考主題仍穩定出現。母乳哺育持續保持2-3題。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 精神科與社區衛生 ==================== -->
+  <div class="section" id="s5">
+    <div class="section-title"><span class="icon">&#129504;</span> 科目五：精神科與社區衛生護理學</div>
+
+    <div class="card">
+      <h4>精神科 vs 社區衛生配比</h4>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:20px;font-weight:800;color:var(--teal);margin-bottom:4px;">精神科 50% (25題)</p>
+          <p style="font-size:13px;color:var(--text-light);">歷年：~50% | 維持</p>
+          <p style="font-size:13px;margin-top:6px;">思覺失調症6題最多，憂鬱/雙相3題，焦慮/強迫2題，物質2題，自閉2題，人格1題，身體症狀1題，自殺/暴力2題，社區精神3題，危機1題，ECT/團體2題</p>
+        </div>
+        <div>
+          <p style="font-size:20px;font-weight:800;color:var(--primary);margin-bottom:4px;">社區衛生 50% (25題)</p>
+          <p style="font-size:13px;color:var(--text-light);">歷年：~50% | 維持</p>
+          <p style="font-size:13px;margin-top:6px;">長照服務7題最多，環境/職業衛生4題，傳染病3題，健康促進理論2題，社區評估2題，老人健康3題，衛生行政2題，慢性病衛教2題</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding new">
+      <h5><span class="tag-new">最大變化</span> 長照服務佔社區近30%</h5>
+      <p>長照2.0相關題多達7題：照顧者服務對象(Q46)、喘息服務(Q47)、照顧者支持(Q48)、獨居老人資源(Q42-43)、出院準備轉介(Q21)、個案管理(Q22)。歷年長照約佔社區7.6%，本次飆升至28%，反映台灣超高齡社會政策方向。</p>
+    </div>
+
+    <div class="finding new">
+      <h5><span class="tag-new">新法規</span> 精神衛生法111年修法入題</h5>
+      <p>Q3直接考111年修正版精神衛生法（精神病人擅自離院的通報程序），這是修法後首次在考題中明確引用新法條文。預期後續考試將持續出現修法內容。</p>
+    </div>
+
+    <div class="finding up">
+      <h5><span class="tag-up">比重增加</span> 自閉症/兒童精神疾病升溫</h5>
+      <p>本次自閉症類群障礙出了2題(Q19、Q20)，歷年此主題僅~10題/720題（1.4%），本次在50題中佔4%，比重翻倍。內容涵蓋感覺統合治療和發展特徵，深度也有提升。</p>
+    </div>
+
+    <div class="finding up">
+      <h5><span class="tag-up">深化</span> 環境與職業衛生擴大考點</h5>
+      <p>室內空氣污染(Q37：石綿/黴菌/甲醛/CO)、食物中毒病原體(Q38：肉毒桿菌)、AQI數值判讀(Q39)、玻璃成型工白內障(Q45)，環境/職業衛生考點從歷年的基礎概念擴展到具體情境判斷。</p>
+    </div>
+
+    <div class="finding stable">
+      <h5><span class="tag-stable">穩定</span> 思覺失調症仍為精神科之王</h5>
+      <p>思覺失調症相關題(Q1,8,9,11,13,24)共6題，佔精神科24%，與歷年7.6%的高比重一致。涵蓋出院討論、環境治療、幻聽處理、預後因素、暴力因應等多面向。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 跨科趨勢 ==================== -->
+  <div class="section" id="cross">
+    <div class="section-title"><span class="icon">&#128200;</span> 跨科趨勢總結</div>
+
+    <div class="card">
+      <h4>115年第二次 vs 歷年趨勢矩陣</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>趨勢方向</th><th>涉及科目</th><th>具體表現</th><th>建議對策</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-new">法規入侵</span></td>
+              <td>精神科、基護行政、社區</td>
+              <td>精神衛生法修法、傳染病通報分類、病人自主權利法、預立醫療決定、長照2.0法源</td>
+              <td>整理近3年修正法規清單</td>
+            </tr>
+            <tr>
+              <td><span class="tag-up">長照全面升級</span></td>
+              <td>精神科社區、基護行政</td>
+              <td>喘息服務、居家治療、社區復健中心、家庭照顧者支持中心、日間照護vs安養機構</td>
+              <td>背熟長照2.0 ABC服務及申請條件</td>
+            </tr>
+            <tr>
+              <td><span class="tag-up">情境整合加深</span></td>
+              <td>全科</td>
+              <td>單題整合3-4個知識點的臨床情境題佔比超過60%，純記憶題大幅減少</td>
+              <td>練習「情境→評估→判斷→處置」推理鏈</td>
+            </tr>
+            <tr>
+              <td><span class="tag-up">藥物臨床化</span></td>
+              <td>基礎醫學、精神科、內外科</td>
+              <td>duloxetine副作用、L-thyroxine毒性、排鐵劑尿色、鋰鹽濃度、MgSO4監測</td>
+              <td>藥物副作用以「臨床情境」方式記憶</td>
+            </tr>
+            <tr>
+              <td><span class="tag-new">系統比重洗牌</span></td>
+              <td>內外科</td>
+              <td>腎臟泌尿+內分泌從歷年22%暴增至32%，心血管+呼吸從25%降至18%</td>
+              <td>不可放棄任何系統，尤其腎臟內分泌</td>
+            </tr>
+            <tr>
+              <td><span class="tag-up">兒科升級</span></td>
+              <td>產兒科</td>
+              <td>兒科佔比升至50%，血液/腫瘤/心臟成新重點，題目難度明顯提升</td>
+              <td>兒科不能只背基本概念，需深入各系統</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 應考策略 ==================== -->
+  <div class="section" id="action">
+    <div class="section-title"><span class="icon">&#127919;</span> 應考策略建議</div>
+
+    <div class="strategy-box">
+      <h4>基於115年第二次考題的備考重點調整</h4>
+      <ul>
+        <li><strong>法規專題複習（新增）：</strong>精神衛生法111年修正、傳染病防治法分類通報、護理人員法、病人自主權利法、長照服務法，整理成一頁比較表</li>
+        <li><strong>長照2.0完整複習（加重）：</strong>ABC三級服務內容、申請流程、喘息服務條件、家庭照顧者支持中心、居家治療 vs 社區復健中心 vs 精神護理之家的區別</li>
+        <li><strong>腎臟泌尿系統加碼（新重點）：</strong>CKD五期分類、透析飲食、AVF護理、腎病症候群 vs 腎盂腎炎、SIADH vs 尿崩症、膀胱鏡護理</li>
+        <li><strong>內分泌全系統整理：</strong>糖尿病全方位（分型/DKA/HHS/HbA1c/足部護理）、甲狀腺/副甲狀腺、SIADH、庫欣 vs 愛迪生</li>
+        <li><strong>兒科深度學習：</strong>不能只停留在「疾病名→症狀」層次，要掌握「情境→評估→判斷→護理措施」的完整推理，尤其血液腫瘤（海洋性貧血、白血病、ANC）</li>
+        <li><strong>藥物副作用情境化：</strong>抗憂鬱劑(duloxetine)初期反應、排鐵劑尿色判讀、鋰鹽/MgSO4中毒徵象，以臨床個案方式記憶而非單純藥名配副作用</li>
+        <li><strong>思覺失調症深化：</strong>仍為精神科第一大考點（6/25題=24%），需掌握全面向：藥物治療、環境治療、幻聽處理、出院準備、暴力防範、社區復健</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h4>考前衝刺優先級</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>優先級</th><th>科目</th><th>重點方向</th><th>預估佔分</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-red">最高</span></td>
+              <td>精神科社區</td>
+              <td>長照2.0+思覺失調症+精神衛生法</td>
+              <td>~30分</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-red">最高</span></td>
+              <td>內外科</td>
+              <td>腎臟泌尿+內分泌+急重症</td>
+              <td>~30分</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">高</span></td>
+              <td>產兒科</td>
+              <td>兒科血液心臟+產科高危險妊娠</td>
+              <td>~24分</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">高</span></td>
+              <td>基礎醫學</td>
+              <td>藥理臨床情境+生理腎臟內分泌</td>
+              <td>~20分</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">中</span></td>
+              <td>基護行政</td>
+              <td>品質管理+資訊安全+傳染病法規</td>
+              <td>~16分</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>護理師國考 115年第二次 全科趨勢分析報告</p>
+    <p>資料來源：考選部 115年第二次護理師考試試題 | 對照：111年第一次~115年第一次 共12屆歷年分析</p>
+    <p style="margin-top:6px;">本報告僅供個人備考參考使用</p>
+  </div>
+
+</div>
