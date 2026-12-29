@@ -1,242 +1,27 @@
-<title>護理師國考分析報告 - 首頁</title>
-<style>
-  :root {
-    --text: #212121;
-    --text-light: #546E7A;
-    --white: #FFFFFF;
-    --shadow: 0 4px 16px rgba(0,0,0,0.10);
-    --shadow-hover: 0 8px 32px rgba(0,0,0,0.18);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Microsoft JhengHei", sans-serif;
-    color: var(--text); background: #F5F7FA; line-height: 1.7;
-    min-height: 100vh;
-  }
-
-  .hero {
-    background: linear-gradient(135deg, #1A237E 0%, #4A148C 40%, #880E4F 80%, #BF360C 100%);
-    color: var(--white); padding: 60px 40px 50px; text-align: center;
-    position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: ''; position: absolute; top: -80px; right: -80px;
-    width: 350px; height: 350px; border-radius: 50%;
-    background: rgba(255,255,255,0.06);
-  }
-  .hero::after {
-    content: ''; position: absolute; bottom: -100px; left: 15%;
-    width: 450px; height: 450px; border-radius: 50%;
-    background: rgba(255,255,255,0.04);
-  }
-  .hero h1 {
-    font-size: 36px; font-weight: 800; margin-bottom: 12px;
-    position: relative; z-index: 1;
-  }
-  .hero .subtitle {
-    font-size: 18px; opacity: 0.85; position: relative; z-index: 1;
-  }
-  .hero .info {
-    margin-top: 20px; font-size: 14px; opacity: 0.65;
-    position: relative; z-index: 1;
-  }
-
-  .container {
-    max-width: 1000px; margin: -40px auto 0; padding: 0 24px 60px;
-    position: relative; z-index: 2;
-  }
-
-  .cards {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
-
-  .card {
-    background: var(--white); border-radius: 16px;
-    box-shadow: var(--shadow); overflow: hidden;
-    transition: all 0.3s ease; cursor: pointer;
-    text-decoration: none; color: var(--text);
-    display: flex; flex-direction: column;
-    position: relative;
-  }
-  .card:hover {
-    transform: translateY(-6px); box-shadow: var(--shadow-hover);
-  }
-  .card.disabled {
-    opacity: 0.55; cursor: default;
-  }
-  .card.disabled:hover {
-    transform: none; box-shadow: var(--shadow);
-  }
-
-  .card-header {
-    padding: 28px 28px 20px; color: var(--white);
-    position: relative;
-  }
-  .card-header h2 {
-    font-size: 22px; font-weight: 800; margin-bottom: 6px;
-    position: relative; z-index: 1;
-  }
-  .card-header .card-sub {
-    font-size: 13px; opacity: 0.8; position: relative; z-index: 1;
-  }
-  .card-header::after {
-    content: ''; position: absolute; top: -30px; right: -30px;
-    width: 120px; height: 120px; border-radius: 50%;
-    background: rgba(255,255,255,0.1);
-  }
-
-  .card-body {
-    padding: 20px 28px 28px; flex: 1;
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .card-body .topics {
-    font-size: 14px; color: var(--text-light); margin-bottom: 16px;
-    line-height: 1.8;
-  }
-  .card-body .badge-row {
-    display: flex; gap: 8px; flex-wrap: wrap;
-  }
-  .card-body .badge {
-    display: inline-block; padding: 4px 12px; border-radius: 14px;
-    font-size: 12px; font-weight: 600;
-  }
-  .card-body .badge.done {
-    background: #E8F5E9; color: #2E7D32;
-  }
-  .card-body .badge.pending {
-    background: #FFF3E0; color: #E65100;
-  }
-
-  /* Subject-specific colors */
-  .card[data-subject="basic-med"] .card-header {
-    background: linear-gradient(135deg, #0B5345, #148F77);
-  }
-  .card[data-subject="med-surg"] .card-header {
-    background: linear-gradient(135deg, #1A237E, #283593);
-  }
-  .card[data-subject="basic-nursing"] .card-header {
-    background: linear-gradient(135deg, #6A1B9A, #7B1FA2);
-  }
-  .card[data-subject="peds-ob"] .card-header {
-    background: linear-gradient(135deg, #BF360C, #D84315);
-  }
-  .card[data-subject="psych-comm"] .card-header {
-    background: linear-gradient(135deg, #006064, #00838F);
-  }
-
-  .progress-section {
-    margin-top: 40px; text-align: center;
-  }
-  .progress-bar-wrap {
-    max-width: 500px; margin: 16px auto; background: #E0E0E0;
-    border-radius: 10px; height: 20px; overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%; border-radius: 10px;
-    background: linear-gradient(90deg, #2E7D32, #43A047);
-    width: 80%; transition: width 0.5s;
-  }
-  .progress-label {
-    font-size: 15px; color: var(--text-light); margin-top: 8px;
-  }
-
-  .footer {
-    text-align: center; padding: 32px; color: var(--text-light);
-    font-size: 13px; border-top: 1px solid #E0E0E0; margin-top: 40px;
-  }
-
-  @media (max-width: 700px) {
-    .hero { padding: 40px 20px 36px; }
-    .hero h1 { font-size: 26px; }
-    .container { padding: 0 16px 40px; }
-    .cards { grid-template-columns: 1fr; }
-  }
-
-  @media print {
-    .hero { padding: 24px; }
-    .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
-  }
-</style>
-
-<div class="hero">
-  <h1>護理師國考完整分析報告</h1>
-  <div class="subtitle">111年第一次 ~ 115年第一次　共12次考試全面解析</div>
-  <div class="info">點選下方科目卡片即可查看該科完整分析報告</div>
-</div>
-
-<div class="container">
-  <div class="cards">
-
-    <!-- 基礎醫學 -->
-    <a class="card" data-subject="basic-med" href="基礎醫學_完整分析報告.html">
-      <div class="card-header">
-        <h2>基礎醫學</h2>
-        <div class="card-sub">解剖學、生理學、藥理學、微生物免疫學、病理學</div>
-      </div>
-      <div class="card-body">
-        <div class="topics">
-          涵蓋人體各系統解剖與生理機轉、常見藥物分類與作用機制、微生物感染與免疫反應、病理變化與疾病機轉等基礎醫學核心知識。
-        </div>
-      </div>
-    </a>
-
-    <!-- 內外科護理學 -->
-    <a class="card" data-subject="med-surg" href="內外科護理學_完整分析報告.html">
-      <div class="card-header">
-        <h2>內外科護理學</h2>
-        <div class="card-sub">11大系統疾病護理</div>
-      </div>
-      <div class="card-body">
-        <div class="topics">
-          涵蓋神經、消化、心血管、呼吸、腎臟泌尿、內分泌、血液腫瘤免疫、骨骼肌肉、皮膚、感覺、急重症急救等11大系統護理照護。
-        </div>
-      </div>
-    </a>
-
-    <!-- 基本護理學與護理行政 -->
-    <a class="card" data-subject="basic-nursing" href="基本護理學_完整分析報告.html">
-      <div class="card-header">
-        <h2>基本護理學與護理行政</h2>
-        <div class="card-sub">護理原理、護理技術、護理行政管理</div>
-      </div>
-      <div class="card-body">
-        <div class="topics">
-          基本護理學（給藥、輸液輸血、感染控制、生命徵象、冷熱療法、排泄照護、營養管灌、活動擺位、溝通、臨終護理）與護理行政（管理理論、人力排班、品質管理、領導組織、法規成本）。
-        </div>
-      </div>
-    </a>
-
-    <!-- 產兒科護理學 -->
-    <a class="card" data-subject="peds-ob" href="產兒科護理學_完整分析報告.html">
-      <div class="card-header">
-        <h2>產兒科護理學</h2>
-        <div class="card-sub">產科護理、兒科護理</div>
-      </div>
-      <div class="card-body">
-        <div class="topics">
-          涵蓋妊娠期護理、分娩期護理、產後護理、母乳哺育、高危險妊娠、新生兒評估照護、婦科護理，以及兒童生長發展、先天性心臟病、血液腫瘤、早產兒照護、呼吸/腸胃/神經系統疾病護理等。
-        </div>
-      </div>
-    </a>
-
-    <!-- 精神科與社區衛生護理學 -->
-    <a class="card" data-subject="psych-comm" href="精神科與社區衛生護理學_完整分析報告.html">
-      <div class="card-header">
-        <h2>精神科與社區衛生護理學</h2>
-        <div class="card-sub">精神科護理、社區衛生護理</div>
-      </div>
-      <div class="card-body">
-        <div class="topics">
-          涵蓋精神疾病分類與護理、治療性人際關係、精神科藥物治療、社區衛生護理概念、流行病學與生命統計、長期照顧2.0、傳染病防治、健康促進理論、家庭與環境職業衛生等。
-        </div>
-      </div>
-    </a>
-
-  </div>
-
-  <div class="footer">
-    <p>護理師國考完整分析報告　｜　111年第一次 ~ 115年第一次（共12次720題/科）</p>
-    <p style="margin-top: 8px;">&copy; 2026 版權所有，僅供個人備考使用，未經同意請勿轉載或公開散布</p>
-  </div>
-</div>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>護理師國考準備站</title><link rel="stylesheet" href="site.css"></head><body><nav><div><a href="index.html" aria-current="page">考試資訊</a><a href="practice.html">題庫練習</a><a href="trend.html">趨勢分析</a></div></nav><div class="wrap"><h1>護理師國考準備站</h1><p id="cd" style="font-size:22px"><b>下一次考試：2027 年 2 月 20 日（星期六）</b></p>
+<div class="row noprint"><a class="btn main" href="practice.html">開始練題</a><a class="btn" href="trend.html">看趨勢分析</a></div>
+<h2>接下來的考試</h2><div class="scroll"><table><tr><th>考試</th><th>報名</th><th>考試日期</th><th>方式</th></tr>
+<tr><td><a href="https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116030">116年第一次</a></td><td>115/10/20 到 10/29（已截止）</td><td><b>116/2/20（六）</b></td><td>電腦化測驗</td></tr>
+<tr><td><a href="https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100">116年第二次</a></td><td>116/4/13 到 4/22</td><td>116/7/31 到 8/3</td><td>電腦化測驗（第二次考試首次改用電腦）</td></tr>
+<tr><td><a href="https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170">116年第三次</a></td><td>116/9/3 到 9/9</td><td>116/11/7</td><td>請以考選部公告為準</td></tr></table></div>
+<div class="note"><p><b>還沒報名第一次的人：</b>10 月底已經截止，現在無法補報。下一個機會是第二次考試，4 月 13 日開始報名。</p></div>
+<h3>116年第一次的重要日期</h3><div class="scroll"><table><tr><td>1 月 29 日起</td><td>下載入場通知</td></tr><tr><td>2 月 20 日</td><td>考試。考區：臺北、新竹、臺中、臺南、高雄、花蓮、金門</td></tr><tr><td>2 月 22 日</td><td>公布試題和答案</td></tr><tr><td>3 月 30 日</td><td>預定放榜</td></tr><tr><td>3 月 31 日到 4 月 9 日</td><td>申請複查成績</td></tr></table></div>
+<h3>2 月 20 日當天時間表</h3><div class="scroll"><table><tr><th>節次</th><th>考試時間</th><th>預備時間</th><th>科目</th></tr>
+<tr><td>1</td><td>09:00 到 10:00</td><td>08:40</td><td>基礎醫學</td></tr><tr><td>2</td><td>10:30 到 11:30</td><td>10:25</td><td>基本護理學與護理行政</td></tr><tr><td>3</td><td>12:55 到 13:55</td><td>12:50</td><td>內外科護理學</td></tr><tr><td>4</td><td>14:40 到 15:40</td><td>14:35</td><td>產兒科護理學</td></tr><tr><td>5</td><td>16:10 到 17:10</td><td>16:05</td><td>精神科與社區衛生護理學</td></tr></table></div>
+<h2>考試方式有改嗎？</h2><div class="box"><p><b>考什麼沒有改。</b>一樣是 5 科、每科 50 題單選、每科 1 小時。五科平均滿 60 分就及格，但任何一科 0 分就不及格。</p>
+<p><b>作答方式有改。</b>第二次考試（7、8 月）從 116 年起也改用電腦作答。第一次考試本來就是電腦化。</p>
+<p><b>題目是隨機抽的嗎？</b>不是。同一次考試，大家寫的是同一份題目，只是每個人的題目順序和選項順序會打亂。考完會公布試題和答案。</p>
+<p><b>所以怎麼準備？</b>記內容，不要記「答案是 C」。本站的練習預設也會打亂順序。</p><p>每節開始 45 分鐘後才能提早結束作答。電腦考場會發空白計算紙，不能使用電子計算器。</p></div>
+<h2>剩下的時間怎麼讀</h2><p>這份計畫從 12 月 30 日排到考前一天，共 52 天，以每天能讀 2 到 3 小時估算。</p><div class="scroll"><table><tr><th>時間</th><th>做什麼</th><th>完成的標準</th></tr>
+<tr><td>12/30 到 1/3</td><td>用 115年第三次考卷，每天模擬考一科</td><td>知道自己哪一科最弱</td></tr>
+<tr><td>1/4 到 1/12</td><td>內外科：血液腫瘤、呼吸、神經、消化先讀，再讀心血管、腎臟、內分泌</td><td>每天 30 題，錯題弄懂</td></tr>
+<tr><td>1/13 到 1/18</td><td>產兒科：產程、孕期、胎心率、疫苗、生長發展</td><td>每天 30 題</td></tr>
+<tr><td>1/19 到 1/24</td><td>精神與社區：思覺失調、情緒障礙、長照、職業衛生、三段五級</td><td>每天 30 題</td></tr>
+<tr><td>1/25 到 1/29</td><td>基護與行政：給藥、冷熱應用、護理過程、管理理論、成本計算</td><td>每天 30 題</td></tr>
+<tr><td>1/30 到 2/4</td><td>基礎醫學：細菌與免疫、心血管、神經、藥理</td><td>每天 30 題</td></tr>
+<tr><td>2/5 到 2/9</td><td>農曆過年前後，只複習錯題</td><td>「上次答錯的」清掉一半</td></tr>
+<tr><td>2/10 到 2/16</td><td>照正式時間表，隔天寫一整回五科（115-2、115-1、114-3、114-2）</td><td>五科平均穩定超過 65 分</td></tr>
+<tr><td>2/17 到 2/19</td><td>只看錯題，確認考場和證件，早點睡</td><td>不再寫新題目</td></tr></table></div><p>第一週測出來最弱的一科，可以往前移，多給它兩三天。</p>
+<h2>各科重點整理</h2><p>這五份是先前做的重點筆記，已更正比例、考試時間和過期的政策內容。實際出現次數請看趨勢分析。</p><div class="scroll"><table><tr><td><a href="基礎醫學_完整分析報告.html">基礎醫學</a></td><td>每次的結構很固定：解剖生理 20 題、病理 10 題、藥理 10 題、微生物與免疫 10 題。</td></tr><tr><td><a href="基本護理學_完整分析報告.html">基本護理學與護理行政</a></td><td>50 題裡，前 35 題是基本護理，後 15 題是護理行政，比例是 7 比 3。</td></tr><tr><td><a href="內外科護理學_完整分析報告.html">內外科護理學</a></td><td>血液腫瘤免疫、呼吸、神經、消化四大塊合計約占一半。</td></tr><tr><td><a href="產兒科護理學_完整分析報告.html">產兒科護理學</a></td><td>產科和兒科各半：前 25 題產科，後 25 題兒科。</td></tr><tr><td><a href="精神科與社區衛生護理學_完整分析報告.html">精神科與社區衛生護理學</a></td><td>精神科和社區各 25 題。</td></tr></table></div>
+<footer><p>資料來源：考選部 <a href="https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116030">116年第一次考試</a>、<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2026&amp;e=115170">115年第三次試題與答案</a>、<a href="https://www.exam.gov.tw/News_Content.aspx?n=3915&amp;s=51359">116年電腦化測驗說明</a>、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=R0040044">考試規則</a>。</p><p>最後更新：2026 年 12 月 29 日。日期若有異動，以考選部公告為準。</p><p>整理內容僅供個人備考使用，未經同意請勿轉載。</p></footer>
+<script>(()=>{const X=[["116年第一次",2027,1,20,"2 月 20 日（六）"],["116年第二次",2027,6,31,"7 月 31 日起"],["116年第三次",2027,10,7,"11 月 7 日"]],n=new Date(),t=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());for(const[a,y,m,d,s]of X){const k=Math.round((Date.UTC(y,m,d)-t)/864e5);if(k>=0){document.getElementById("cd").innerHTML="<b>"+(k?"距離"+a+"考試還有 "+k+" 天":a+"考試就是今天")+"</b>，考試日期 "+s;return}}document.getElementById("cd").textContent="目前沒有已知的下一次考試日期，請查考選部網站。"})()</script></div></body></html>

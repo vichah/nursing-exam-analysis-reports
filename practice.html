@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>護理師國考題庫練習</title><link rel="stylesheet" href="site.css">
+<style>
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}label.f{display:block;font-weight:600;font-size:15px}select{font:inherit;width:100%;padding:9px;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:46px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;font-weight:400;color:var(--ink);border-color:var(--line);margin:10px 0;padding:12px 16px}.opt:hover:not(:disabled){border-color:var(--accent)}.opt:disabled{opacity:1}.opt .l{font-weight:700;color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft)}.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.stem{font-size:19px;white-space:pre-wrap;max-width:none}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 12px}.time{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.time.low{color:var(--bad)}
+.fb{border-radius:8px;padding:12px 18px;margin:14px 0}.fb.y{background:var(--okbg);color:var(--ok)}.fb.x{background:var(--badbg);color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin-top:20px}.grid button{padding:0;min-height:40px;font-weight:400;border-color:var(--line);color:var(--ink)}.grid .done{background:var(--soft)}.grid .cur{border:2px solid var(--accent);font-weight:700}.grid .flag::after{content:"？";color:var(--bad)}
+.ctx{background:var(--soft);border-radius:6px;padding:12px 16px;margin-bottom:14px;font-size:16px}.big{font-size:46px;font-weight:800;line-height:1.2}img{max-width:100%;background:#fff;border-radius:6px}.rev{margin:14px 0}
+</style></head><body>
+<nav><div><a href="index.html">考試資訊</a><a href="practice.html" aria-current="page">題庫練習</a><a href="trend.html">趨勢分析</a></div></nav>
+<div class="wrap"><main id="app"><p>題庫載入中…</p></main>
+<footer>題目與答案來自考選部公布的試題、標準答案與更正答案。官方沒有提供詳解，所以這裡只有答案。主題是電腦自動分類，抽查 200 題約 86% 正確。作答紀錄只存在這台裝置的瀏覽器，清除瀏覽資料就會消失。</footer></div>
+<script src="bank.js"></script>
+<script>
+(()=>{"use strict";
+const app=document.getElementById("app"),D=window.BANK;
+if(!D){app.innerHTML="<p>題庫沒有載入。請確認 bank.js 和這個網頁放在同一個資料夾，再重新整理。</p>";return}
+const Q=D.q.map((r,i)=>({i,e:r[0],s:r[1],n:r[2],q:r[3],o:r[4],a:r[5],d:D.d[r[6]],t:D.t[r[7]],fix:r[8]||"",img:r[9]||"",k:r[0]+"-"+r[1]+"-"+r[2]}));
+const KEY="nurse-exam-v1";let P={r:{}},S=null,timer=0;
+try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="ABCD",sel=(id,name,opts,v)=>`<label class="f">${name}<select id="${id}">${opts.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?" selected":""}>${esc(b)}</option>`).join("")}</select></label>`;
+const F=Object.assign({mode:"p",s:0,e:"all",d:"all",t:"all",w:"all",c:"20",x:"1"},P.f||{});
+const pool=()=>Q.filter(q=>q.s==F.s&&(F.e==="all"||q.e==F.e)&&(F.mode==="m"||((F.d==="all"||q.d===F.d)&&(F.t==="all"||q.t===F.t)&&(F.w==="all"||(F.w==="wrong"&&P.r[q.k]&&!P.r[q.k][2])||(F.w==="new"&&!P.r[q.k])))));
+function home(){clearInterval(timer);S=null;
+ const qs=Q.filter(q=>q.s==F.s),ds=[...new Set(qs.map(q=>q.d))];if(!ds.includes(F.d))F.d="all";
+ const ts=[...new Set(qs.filter(q=>F.d==="all"||q.d===F.d).map(q=>q.t))];if(!ts.includes(F.t))F.t="all";
+ const m=F.mode==="m",n=pool().length;
+ app.innerHTML=`<h1>題庫練習</h1><p>111年第一次到115年第三次，共 ${Q.length.toLocaleString()} 題，全部附官方答案。</p>
+ ${P.m?`<div class="note row"><span>上次的模擬考還沒寫完。</span><button id="res">繼續作答</button><button id="drop">放棄這次</button></div>`:""}
+ <div class="box"><div class="set">${sel("mode","模式",[["p","練習：每題馬上看答案"],["m","模擬考：計時，交卷後看成績"]],F.mode)}
+ ${sel("s","科目",D.s.map((x,i)=>[i,x]),F.s)}${sel("e","哪一次考試",[["all",m?"混合各次考題":"全部"],...D.e.map((x,i)=>[i,x]).reverse()],F.e)}
+ ${m?"":sel("d","範圍",[["all","全部"],...ds.map(x=>[x,x])],F.d)+sel("t","主題",[["all","全部"],...ts.map(x=>[x,x])],F.t)+sel("w","挑哪些題",[["all","全部"],["new","還沒寫過的"],["wrong","上次答錯的"]],F.w)+sel("c","題數",[["10","10 題"],["20","20 題"],["50","50 題"],["all","全部"]],F.c)}
+ ${sel("x","順序",[["1","打亂題目和選項（和正式電腦考相同）"],["0","照原本考卷的順序"]],F.x)}</div>
+ <p class="row" style="margin-top:18px"><button class="main" id="go" ${n?"":"disabled"}>${m?"開始模擬考":"開始練習"}</button><span class="mute">${n?m?`${F.e==="all"?50:n} 題，限時 ${Math.round((F.e==="all"?50:n)*1.2)} 分鐘`:`符合條件：${n} 題`:"沒有符合條件的題目，請放寬條件"}</span></p></div>
+ <h2>我的紀錄</h2><div class="scroll"><table><tr><th>科目</th><th class="n">寫過</th><th class="n">最近一次答對</th><th class="n">待複習</th></tr>${D.s.map((x,i)=>{const r=Q.filter(q=>q.s==i&&P.r[q.k]),ok=r.filter(q=>P.r[q.k][2]).length;return`<tr><td>${x}</td><td class="n">${r.length} / ${Q.filter(q=>q.s==i).length}</td><td class="n">${r.length?Math.round(ok/r.length*100)+"%":"還沒開始"}</td><td class="n">${r.length-ok}</td></tr>`}).join("")}</table></div>
+ <p><button id="clr">清除所有紀錄</button></p>`;
+ for(const id of["mode","s","e","d","t","w","c","x"]){const el=document.getElementById(id);if(el)el.onchange=()=>{F[id]=el.value;P.f=F;save();home();document.getElementById(id)?.focus()}}
+ document.getElementById("go").onclick=start;
+ document.getElementById("clr").onclick=()=>{if(confirm("確定清除這台裝置上的所有作答紀錄？清除後無法復原。")){P={r:{},f:F};save();home()}};
+ const r=document.getElementById("res");if(r){r.onclick=()=>{S=P.m;run()};document.getElementById("drop").onclick=()=>{if(confirm("確定放棄這次模擬考？")){delete P.m;save();home()}}}}
+function start(){if(F.mode==="m"&&P.m&&!confirm("上次的模擬考還沒寫完，開始新的會蓋掉它。要繼續嗎？"))return;
+ let a=pool();const mock=F.mode==="m",lim=mock?(F.e==="all"?50:a.length):F.c==="all"?a.length:+F.c;
+ if(mock&&F.e==="all"){const by={};a.forEach(q=>(by[q.d]=by[q.d]||[]).push(q));const w={"解剖生理":20,"病理":10,"藥理":10,"微免":10,"基護":35,"行政":15};a=Object.keys(by).flatMap(d=>mix(by[d]).slice(0,w[d]||50/Object.keys(by).length))}
+ if(F.x==="1"||a.length>lim)a=mix(a).slice(0,lim);
+ if(F.x==="0")a.sort((p,q)=>p.e-q.e||p.n-q.n);
+ S={mock,id:a.map(q=>q.i),ord:a.map(q=>F.x==="1"&&!q.img?mix([0,1,2,3]):[0,1,2,3]),ans:{},flag:{},p:0,end:mock?Date.now()+Math.round(a.length*72)*1000:0};
+ if(mock){P.m=S;save()}run()}
+function run(){clearInterval(timer);if(S.mock){timer=setInterval(tick,1000)}show()}
+function tick(){const s=Math.max(0,Math.round((S.end-Date.now())/1000)),el=document.getElementById("tm");if(el){el.textContent=`剩 ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;el.classList.toggle("low",s<300)}if(!s)finish()}
+function ctx(q){if(!q.q.startsWith("承上題"))return"";let j=q.i,o=[];while(j>0&&Q[j].q.startsWith("承上題")){j--;o.unshift(Q[j])}return`<div class="ctx"><b>前面的題目</b><br>${o.map(x=>esc(x.q)).join("<br>")}</div>`}
+const right=(q,v)=>v!=null&&q.a.includes(L[v]);
+const src=q=>`${D.e[q.e]} 第 ${q.n} 題・${esc(q.t)}`;
+function ansText(q,ord){if(q.a.length===4)return"這題官方一律給分。";const m=[...q.a].map(c=>{const k=L.indexOf(c);return`(${L[ord.indexOf(k)]}) ${q.o[k]}`});return"正確答案："+m.join("　或　")}
+function show(){const q=Q[S.id[S.p]],ord=S.ord[S.p],v=S.ans[S.p],done=!S.mock&&v!=null,N=S.id.length,last=S.p===N-1;
+ app.innerHTML=`<div class="top"><span>第 ${S.p+1} 題，共 ${N} 題<br><small>${S.mock?esc(D.s[q.s]):src(q)}</small></span>${S.mock?`<span class="time" id="tm"></span>`:""}<button id="quit">${S.mock?"交卷":"結束練習"}</button></div>
+ <div class="box">${ctx(q)}<p class="stem">${esc(q.q)}</p>${q.img?`<img src="img/${q.img}.png" alt="本題原卷附圖">`:""}
+ ${ord.map((k,i)=>`<button class="opt ${done?(q.a.includes(L[k])?"right":k===v?"wrong":""):k===v?"sel":""}" data-k="${k}" ${done?"disabled":""}><span class="l">${L[i]}</span><span>${esc(q.o[k])}</span></button>`).join("")}
+ <div aria-live="polite">${done?`<div class="fb ${right(q,v)?"y":"x"}"><b>${right(q,v)?"答對了。":"答錯了。"}</b> ${esc(ansText(q,ord))}${q.fix?`<br><small>考選部更正（代號依原卷順序）：${esc(q.fix)}</small>`:""}</div>`:""}</div>
+ <div class="row"><button id="prev" ${S.p?"":"disabled"}>上一題</button><button id="next" class="main" ${last&&S.mock?"disabled":""}>${last&&!S.mock?"看結果":"下一題"}</button>${S.mock?`<button id="fl">${S.flag[S.p]?"取消標記":"標記待確認"}</button>`:`<button id="cp">複製題目</button>`}</div></div>
+ ${S.mock?`<div class="grid">${S.id.map((_,i)=>`<button data-g="${i}" aria-label="第 ${i+1} 題" class="${S.ans[i]!=null?"done ":""}${i===S.p?"cur ":""}${S.flag[i]?"flag":""}">${i+1}</button>`).join("")}</div>`:""}`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go(+b.dataset.g));
+ document.getElementById("prev").onclick=()=>go(S.p-1);document.getElementById("next").onclick=nx;
+ document.getElementById("quit").onclick=()=>{if(S.mock){const m=N-Object.keys(S.ans).length;if(!confirm(m?`還有 ${m} 題沒寫，確定交卷？`:"確定交卷？"))return}finish()};
+ const f=document.getElementById("fl");if(f)f.onclick=()=>{S.flag[S.p]=!S.flag[S.p];save();show()};
+ const c=document.getElementById("cp");if(c)c.onclick=async()=>{const t=q.q+"\n"+ord.map((k,i)=>`(${L[i]}) ${q.o[k]}`).join("\n")+"\n"+(done?ansText(q,ord):"");try{await navigator.clipboard.writeText(t);c.textContent="已複製"}catch(e){prompt("請按 Ctrl+C 複製",t)}};
+ if(S.mock)tick()}
+const nx=()=>S.p<S.id.length-1?go(S.p+1):S.mock||finish();
+function go(i){S.p=i;if(S.mock)save();show();scrollTo(0,0)}
+function rec(q,ok){const r=P.r[q.k]||[0,0,0];P.r[q.k]=[r[0]+1,r[1]+(ok?1:0),ok?1:0]}
+function pick(k){if(!S.mock&&S.ans[S.p]!=null)return;S.ans[S.p]=k;if(!S.mock){const q=Q[S.id[S.p]];rec(q,right(q,k))}save();show()}
+function finish(){clearInterval(timer);const R=S,M=R.mock;S=null;const all=R.id.map((x,i)=>({q:Q[x],v:R.ans[i],ord:R.ord[i]})),A=M?all:all.filter(x=>x.v!=null);
+ if(!A.length){home();return}
+ A.forEach(x=>x.ok=right(x.q,x.v)||(M&&x.q.a.length===4&&!x.q.fix.includes("未作答")));if(M){A.forEach(x=>rec(x.q,x.ok));delete P.m;save()}
+ const ok=A.filter(x=>x.ok).length,sc=Math.round(ok/A.length*1000)/10,T={};A.forEach(x=>{const t=T[x.q.t]=T[x.q.t]||[0,0];t[0]++;if(x.ok)t[1]++});
+ const bad=A.filter(x=>!x.ok);
+ app.innerHTML=`<h1>${M?"模擬考成績":"練習結果"}</h1><div class="box"><div class="big">${sc} 分</div><p>${A.length} 題答對 ${ok} 題。${M?"國考及格標準是五科平均滿 60 分，而且沒有任何一科 0 分。":""}</p><div class="row"><button class="main" id="bk">回到選題</button></div></div>
+ <h2>各主題表現</h2><div class="scroll"><table><tr><th>主題</th><th class="n">題數</th><th class="n">答對</th><th class="n">答對率</th></tr>${Object.entries(T).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0]).map(([t,[n,k]])=>`<tr><td>${esc(t)}</td><td class="n">${n}</td><td class="n">${k}</td><td class="n">${Math.round(k/n*100)}%</td></tr>`).join("")}</table></div>
+ ${bad.length?`<h2>答錯的 ${bad.length} 題</h2><p>已加入「上次答錯的」，可以回到選題頁單獨練習。</p>`+bad.map(x=>`<div class="box rev"><small>${src(x.q)}</small>${ctx(x.q)}<p>${esc(x.q.q)}</p>${x.q.img?`<img src="img/${x.q.img}.png" alt="本題原卷附圖">`:""}<p class="mute">你的答案：${x.v==null?"沒有作答":`(${L[x.ord.indexOf(x.v)]}) `+esc(x.q.o[x.v])}</p><p><b>${esc(ansText(x.q,x.ord))}</b></p>${x.q.fix?`<small>考選部更正（代號依原卷順序）：${esc(x.q.fix)}</small>`:""}</div>`).join(""):""}`;
+ document.getElementById("bk").onclick=home;scrollTo(0,0)}
+addEventListener("keydown",e=>{if(!S||e.ctrlKey||e.metaKey||e.altKey)return;const i="1234".indexOf(e.key)>=0?"1234".indexOf(e.key):"abcd".indexOf(e.key.toLowerCase());if(e.key.length===1&&i>=0)pick(S.ord[S.p][i]);else if(e.key==="ArrowRight")nx();else if(e.key==="ArrowLeft"&&S.p)go(S.p-1)});
+home()})();
+</script></body></html>
